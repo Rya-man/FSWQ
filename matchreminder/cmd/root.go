@@ -14,8 +14,8 @@ import (
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "matchreminder",
-	Short: "sets a reminder of the next City match that will start",
+	Use:   "sportscli",
+	Short: "Retrieve data of the next football match based on the team",
 	Long: `Uses thesportsdb api to get information about the match and sets reminder for the next game`,
 	// Uncomment the following line if your bare application
 	// has an action associated with it:

@@ -1,4 +1,4 @@
-module github.com/Rya-man/FSWQ/matchreminder
+module github.com/Rya-man/FSWQ/sportscli
 
 go 1.24.0
 
