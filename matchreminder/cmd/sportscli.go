@@ -1,10 +1,13 @@
 package cmd
+
 import (
 	"encoding/json"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
+	"time"
+
 	"github.com/spf13/cobra"
 )
 
@@ -28,7 +31,15 @@ type Event struct {
 type EventResponse struct {
 	Events []Event `json:"events"`
 }
+func to_ist(t string) string {
+	utc,err := time.Parse("15:04:05",t)
+	if err != nil {
+		return "invalid time"
+	}
+	istTime:= utc.Add(5*time.Hour + 30* time.Minute)
 
+	return istTime.Format("15:04:05")
+}
 var mancity = &cobra.Command{
 	Use: "mancity",
 	Short: "A pop up notification that reminds the match is going to start",
@@ -57,8 +68,9 @@ func GetInfoNotifyAndSetNext(cmd *cobra.Command, args[]string) {
 	}
 
 	for _, e := range data.Events {
+		fmt.Println("---")
 		fmt.Printf("Match: %s (%s vs %s)\n", e.StrEvent, e.StrHomeTeam, e.StrAwayTeam)
-		fmt.Printf("Date: %s %s at %s\n", e.DateEvent, e.StrTime, e.StrVenue)
+		fmt.Printf("Date: %s %s IST at %s\n", e.DateEvent, to_ist(e.StrTime), e.StrVenue)
 		fmt.Printf("Status: %s\n", e.StrStatus)
 
 		if e.IntHomeScore != nil && e.IntAwayScore != nil {
